@@ -1,0 +1,32 @@
+﻿<!Doctype html>
+<html>
+<head>
+</head>
+<body>
+
+    <h1> All Categories</h1>
+    <table class="table table-bordered table-sm " style="text-align: center;">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in @Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>
+                        <a href="/Categories/Details/@item.Id" class="btn btn-primary btn-sm">Details</a>
+                        <a href="/Categories/update/@item.Id" class="btn btn-secondary btn-sm">Update</a>
+                        <a href="/Categories/Delete/@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="/Categories/Create" class="btn btn-success">Create</a>
+</body>
+</html>
+

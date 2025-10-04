@@ -1,0 +1,19 @@
+﻿@model Category
+
+<form method="post" action="/categories/edit">
+    <input type="hidden" name="Id" value="@Model.Id"/>
+    <div class="mb-3">
+        <label for="cName" class="form-label">Category Name</label>
+        <input type="text" name="name" value="@Model.Name" class="form-control" id="cName"
+               placeholder="Enter Category Name ...">
+        <span class="text-danger" asp-validation-for="Name"></span>
+    </div>
+    <div class="mb-3">
+        <label for="cDes" class="form-label">Category Description</label>
+        <input type="text" name="Description" value="@Model.Description" class="form-control" id="cDes"
+               placeholder="Enter Category Description ...">
+    </div>
+
+    <button type="submit" class="btn btn-outline-primary">Save</button>
+    <a href="/categories/index" class="btn btn-outline-danger">Cansel</a>
+</form>
